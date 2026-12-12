@@ -20,8 +20,9 @@ pipeline {
 
         stage('Run Docker Container') {
             steps {
+                sh 'docker rm -f hello-world-app || true'
                 script {
-                    docker.image("${env.DOCKER_IMAGE}:latest").run("-p 5000:5000")
+                    docker.image("${env.DOCKER_IMAGE}:latest").run("--name hello-world-app -p 5000:5000")
                 }
             }
         }
